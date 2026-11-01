@@ -43,11 +43,12 @@ jobs:
         continue-on-error: true
         run: npm audit --json > run-output/npm-audit.json || true
 
-      - name: SAST - Semgrep
+      - name: SAST - Semgrep (open-source JavaScript rules)
         continue-on-error: true
         run: |
           python3 -m pip install --quiet semgrep==1.183.0
-          semgrep scan --config p/javascript --config p/nodejs --metrics=off --json --output run-output/semgrep.json app/
+          git clone --quiet --depth 1 https://github.com/semgrep/semgrep-rules /tmp/semgrep-rules
+          semgrep scan --config /tmp/semgrep-rules/javascript --metrics=off --json --output run-output/semgrep.json app/
 
       - name: SECURITY TESTS - your invariants
         id: tests
