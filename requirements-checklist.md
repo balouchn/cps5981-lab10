@@ -10,6 +10,7 @@
 - [x] Raw Run D evidence in `run-output/` and `dast/`
 - [x] Run C gate decision preserved
 - [x] Security tests cover authorization, parser robustness, code execution, and XSS
+- [x] Pull request merged
+- [x] Final main workflow completed
+- [ ] Final PDF memo (local LaTeX unavailable)
 - [ ] Actual ShipShield report and screenshots
-- [ ] Final PDF memo
-- [ ] Final pull request merge
