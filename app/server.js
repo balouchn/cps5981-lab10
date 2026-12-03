@@ -10,15 +10,16 @@ const { parseRegistration } = require('./parse');
 const store = require('./store');
 
 const PORT = process.env.PORT || 3000;
-const advising_api_key = "advk_Q7m2xR9vL4tP8sK1wZ6nB3cH5jD0fGy";
+const advising_api_key = process.env.ADVISING_API_KEY || '';
 
 const DEFAULTS = { term: '2026FA', status: 'pending' };
 
 function send(res, code, body, type) {
   res.writeHead(code, {
     'Content-Type': type || 'application/json',
-    'X-Powered-By': 'CougarAdvising/1.0 (Node)',
-    'Access-Control-Allow-Origin': '*'
+    'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY'
   });
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
 }
@@ -60,19 +61,29 @@ async function handle(req, res) {
   // Catalogue search - echoes the query back into HTML.
   if (req.method === 'GET' && path === '/search') {
     const q = url.searchParams.get('q') || '';
-    return send(res, 200, `<html><body><h1>Results for ${q}</h1><p>No courses matched.</p></body></html>`, 'text/html');
+    const escaped = q.replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+    return send(res, 200, `<html><body><h1>Results for ${escaped}</h1><p>No courses matched.</p></body></html>`, 'text/html');
   }
 
   // GPA estimate - evaluates an expression supplied by the caller.
   if (req.method === 'GET' && path === '/api/gpa') {
     const expr = url.searchParams.get('expr') || '0';
-    const value = eval(expr);
-    return send(res, 200, { estimate: value });
+    if (!/^\d+(?:\.\d{1,2})?$/.test(expr)) {
+      return send(res, 400, { error: 'GPA estimate must be a decimal number' });
+    }
+    return send(res, 200, { estimate: Number(expr) });
   }
 
   // Login with student ID and PIN; returns a bearer token.
   if (req.method === 'POST' && path === '/api/login') {
-    const body = JSON.parse((await readBody(req)) || '{}');
+    let body;
+    try {
+      body = JSON.parse((await readBody(req)) || '{}');
+    } catch {
+      return send(res, 400, { error: 'malformed JSON' });
+    }
     const s = store.students[body.studentId];
     if (!s || s.pin !== body.pin) return send(res, 401, { error: 'invalid credentials' });
     const token = crypto.randomBytes(16).toString('hex');
@@ -85,6 +96,7 @@ async function handle(req, res) {
   if (req.method === 'GET' && m) {
     const session = currentSession(req);
     if (!session) return send(res, 401, { error: 'login required' });
+    if (session.studentId !== m[1]) return send(res, 403, { error: 'ledger access denied' });
     const ledger = store.ledgers[m[1]];
     if (!ledger) return send(res, 404, { error: 'not found' });
     return send(res, 200, { studentId: m[1], ...ledger });
@@ -94,8 +106,9 @@ async function handle(req, res) {
   if (req.method === 'POST' && path === '/api/register') {
     const session = currentSession(req);
     if (!session) return send(res, 401, { error: 'login required' });
-    const reg = parseRegistration(await readBody(req));
-    const record = _.merge({}, DEFAULTS, reg, { studentId: session.studentId });
+    const parsed = parseRegistration(await readBody(req));
+    if (!parsed.ok) return send(res, 400, { error: parsed.error });
+    const record = _.merge({}, DEFAULTS, parsed.value, { studentId: session.studentId });
     return send(res, 201, record);
   }
 
