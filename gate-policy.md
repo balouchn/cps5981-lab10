@@ -37,6 +37,14 @@ summary), or `record` (passes, written to the decision log only).
       "reason": "The seeded API key remains in Git history even after source remediation. It is fictional and is treated as revoked/nonfunctional; rewriting public history would not un-publish the original commit.",
       "approved_by": "Noor F.",
       "expires": "2027-01-31"
+    },
+    {
+      "source": "secrets",
+      "id": "11ddcf01b65329142ebfa59a1a6e8a016d54f0d8:research/Lab 10 · Continuous Security Validation.html:generic-api-key:510",
+      "decision": "record",
+      "reason": "This exact historical fingerprint comes from an embedded copy of the lab starter key in the assignment HTML; the HTML file was removed and the value is fictional/nonfunctional.",
+      "approved_by": "Noor F.",
+      "expires": "2027-01-31"
     }
   ]
 }
