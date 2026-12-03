@@ -1,0 +1,35 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\title{Analysis Memo 10 -- OWASP SAMM Verification}
+\author{Noor F.}
+\date{CPS 5981 Software Assurance -- Fall 2026}
+\begin{document}
+\maketitle
+
+\section*{Scope}
+This memo assesses the validation practice demonstrated by this lab, not an imaginary mature organization.
+
+\section*{SAMM Verification self-assessment}
+\begin{tabular}{p{2.1in}p{1.8in}c p{2.2in}}
+\textbf{Practice} & \textbf{Stream} & \textbf{Level} & \textbf{Evidence/gap} \\
+\midrule
+Architecture Assessment & Architecture Validation & 1 & One app threat surface and coverage matrix; no sustained threat model \\
+Architecture Assessment & Architecture Mitigation & 1 & Remediations address identified controls; no recurring control traceability \\
+Requirements-driven Testing & Control Verification & 2 & Traced property tests for authorization, parser, execution, and XSS \\
+Requirements-driven Testing & Misuse/Abuse Testing & 1 & Small abuse-case set; broad misuse testing not established \\
+Security Testing & Scalable Baseline & 2 & Five scanners/tests run on pushes and pull requests \\
+Security Testing & Deep Understanding & 1 & Raw evidence and policy exist; expert review cycle is not yet sustained \\
+\end{tabular}
+
+\section*{Gap analysis and the next improvement}
+Chapter 5 gap analysis makes coverage visible rather than treating tool count as assurance. Run A showed that authorization logic and crash robustness were not covered by the initial automated set. The matrix showed that tools can share blind spots. The first improvement should be requirement-traced abuse-case tests on every security-sensitive route, automated on pull requests. This is more valuable than simply adding another scanner because it directly closes the demonstrated requirement and misuse gaps and makes regressions fail before merge.
+
+\section*{Maturity and limits}
+BSIMM and CMMI-style models are checklists, not inflated scores. OWASP SAMM similarly asks whether work is performed consistently and with increasing depth. This lab demonstrates one automated release path, not a mature organization. A passing test proves only the stated property under tested inputs. A green pipeline proves that configured checks did not block or did not fire.
+
+\section*{References}
+OWASP SAMM Verification: \url{https://owaspsamm.org/model/verification/}. CPS 5981 Unit 10 lecture and laboratory materials.
+\end{document}

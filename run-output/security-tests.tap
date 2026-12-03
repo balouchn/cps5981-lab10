@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: SR-AUTHZ-02: owner-only ledger reads
+ok 1 - SR-AUTHZ-02: owner-only ledger reads
+  ---
+  duration_ms: 55.680212
+  type: 'test'
+  ...
+# Subtest: SR-EXEC-04: GPA endpoint rejects executable expressions
+ok 2 - SR-EXEC-04: GPA endpoint rejects executable expressions
+  ---
+  duration_ms: 45.955688
+  type: 'test'
+  ...
+# Subtest: SR-AUTH-01: anonymous caller cannot read a ledger
+ok 3 - SR-AUTH-01: anonymous caller cannot read a ledger
+  ---
+  duration_ms: 40.362708
+  type: 'test'
+  ...
+# Subtest: SR-INP-03: parser safely rejects malformed registration input
+ok 4 - SR-INP-03: parser safely rejects malformed registration input
+  ---
+  duration_ms: 1.597557
+  type: 'test'
+  ...
+# Subtest: SR-XSS-05: catalogue search escapes reflected HTML
+ok 5 - SR-XSS-05: catalogue search escapes reflected HTML
+  ---
+  duration_ms: 49.346605
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.644716
