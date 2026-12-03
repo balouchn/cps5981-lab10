@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 13,
+  "EndLine": 13,
+  "StartColumn": 8,
+  "EndColumn": 64,
+  "Match": "advising_api_key = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "app/server.js",
+  "SymlinkFile": "",
+  "Commit": "aeb3ba45833388e10e3bac6b2e69de90b39923ba",
+  "Entropy": 5.1143694,
+  "Author": "kennethmelie",
+  "Email": "kennethmelie@gmail.com",
+  "Date": "2026-11-01T20:12:29Z",
+  "Message": "Add files via upload",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "aeb3ba45833388e10e3bac6b2e69de90b39923ba:app/server.js:generic-api-key:13"
+ }
+]
