@@ -5,7 +5,6 @@
 const http = require('http');
 const crypto = require('crypto');
 const { URL } = require('url');
-const _ = require('lodash');
 const { parseRegistration } = require('./parse');
 const store = require('./store');
 
@@ -108,7 +107,7 @@ async function handle(req, res) {
     if (!session) return send(res, 401, { error: 'login required' });
     const parsed = parseRegistration(await readBody(req));
     if (!parsed.ok) return send(res, 400, { error: parsed.error });
-    const record = _.merge({}, DEFAULTS, parsed.value, { studentId: session.studentId });
+    const record = { ...DEFAULTS, ...parsed.value, studentId: session.studentId };
     return send(res, 201, record);
   }
 
