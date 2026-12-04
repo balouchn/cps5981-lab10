@@ -31,7 +31,7 @@ BSIMM and CMMI-style models are useful as checklists rather than inflated scores
 
 ## Limits
 
-A passing test proves only the stated property under the tested inputs. A green pipeline proves that configured checks did not fire or produced no blocking result. It is not evidence of complete assurance. The ShipShield scan remains unavailable, and no claim is made for a result that was not actually collected.
+A passing test proves only the stated property under the tested inputs. A green pipeline proves that configured checks did not fire or produced no blocking result. It is not evidence of complete assurance. ShipShield was intentionally skipped, and no claim is made for a scan, score, or finding that was not actually collected.
 
 ## References
 

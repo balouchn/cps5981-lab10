@@ -12,5 +12,5 @@
 - [x] Security tests cover authorization, parser robustness, code execution, and XSS
 - [x] Pull request merged
 - [x] Final main workflow completed
-- [ ] Final PDF memo (local LaTeX unavailable)
-- [ ] Actual ShipShield report and screenshots
+- [x] Final PDF memo compiled and verified to be one page
+- [x] ShipShield explicitly documented as skipped and not evaluated

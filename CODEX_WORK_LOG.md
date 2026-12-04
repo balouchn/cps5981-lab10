@@ -7,4 +7,4 @@
 - 2026-12-03: Completed blocked Run C `47051811888`.
 - 2026-12-03: Remediated authorization, parsing, eval, XSS, headers, and dependency exposure.
 - 2026-12-03: Completed passing Run D `47052578502`.
-- Remaining: actual ShipShield scan and final memo PDF.
+- ShipShield intentionally skipped; no score or finding was fabricated.

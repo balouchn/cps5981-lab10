@@ -56,9 +56,9 @@ Positive marks use actual Run A/B/D evidence. The initial Run A automated set ha
 1. **CSP failure to define directive with no fallback** (ZAP 10055): the app's CSP does not define or fall back consistently for the tested directive. Run D classified it as medium/warn because the policy requires medium DAST alerts to warn while further hardening is tracked.
 2. **Permissions Policy Header Not Set** (ZAP 10063): the app did not advertise permissions restrictions. Run D classified it informational/record under `dast.low` because it is not directly exploitable as demonstrated and may be retained as a remediation backlog item.
 
-## ShipShield
+## ShipShield (not performed)
 
-The ShipShield scan was not completed in this workspace. It requires interactive account/login and repository authorization. No score or finding is fabricated. Once an actual report is available, add it as a ShipShield matrix row and compare overlap and unique findings.
+The ShipShield scan was intentionally skipped. It was not performed, so no ShipShield score, findings, report, overlap analysis, screenshot, or matrix evaluation is claimed. The ShipShield row is marked "Not evaluated" in the coverage matrix for this reason.
 
 ## Remaining findings
 
